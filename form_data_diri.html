@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Data Diri</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #fff0f5, #fce1ec);
+            color: #75465a;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid #f8d5e3;
+            box-shadow: 0 8px 25px rgba(201, 107, 150, 0.15);
+        }
+
+        h3 {
+            text-align: center;
+            color: #c96b96;
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b98a9e;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #f1c5d7;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            outline: none;
+            background: #fffafd;
+            color: #75465a;
+        }
+
+        input:focus {
+            border-color: #d98bad;
+            box-shadow: 0 0 5px rgba(217, 139, 173, 0.2);
+        }
+
+        .hobi {
+            margin-bottom: 22px;
+        }
+
+        .hobi label {
+            font-weight: normal;
+            padding: 8px 10px;
+            border-radius: 7px;
+            background: #fff5f9;
+            margin-bottom: 7px;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            accent-color: #d77da3;
+            margin-right: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            background: #d77da3;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #bd638a;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h3>Formulir Data Diri</h3>
+        <p class="subtitle">Please fill in your personal information</p>
+
+        <form action="proses_data_diri.php" method="POST">
+
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" name="nama"
+                   placeholder="Masukkan nama lengkap..." required>
+
+            <label for="tanggal_lahir">Tanggal Lahir</label>
+            <input type="date" id="tanggal_lahir"
+                   name="tanggal_lahir" required>
+
+            <label>Hobi</label>
+
+            <div class="hobi">
+                <label>
+                    <input type="checkbox" name="hobi[]" value="Membaca">
+                    Membaca
+                </label>
+
+                <label>
+                    <input type="checkbox" name="hobi[]" value="Olahraga">
+                    Olahraga
+                </label>
+
+                <label>
+                    <input type="checkbox" name="hobi[]" value="Musik">
+                    Musik
+                </label>
+
+                <label>
+                    <input type="checkbox" name="hobi[]" value="Lainnya">
+                    Lainnya
+                </label>
+            </div>
+
+            <button type="submit">Kirim</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
